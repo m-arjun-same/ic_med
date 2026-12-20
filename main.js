@@ -173,19 +173,6 @@ if(window.gsap&&window.ScrollTrigger){
   });
 }
 
-/* v3: services spread on scroll (recording) */
-if(window.gsap&&window.ScrollTrigger){
-  const svcs=gsap.utils.toArray('.svc');
-  if(svcs.length&&innerWidth>900){
-    svcs.forEach((s,i)=>{
-      gsap.fromTo(s,{x:(2-i)*150,rotate:(i-2)*3},{x:0,rotate:[-4,3,-2,4,-3][i],ease:'none',
-        scrollTrigger:{trigger:'.services',start:'top 75%',end:'top 15%',scrub:true}});
-    });
-  }
-  gsap.utils.toArray('.txt-sticker').forEach((el,i)=>{
-    gsap.to(el,{rotate:i%2?8:-8,y:-26,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
-  });
-}
 
 /* ===== v6 systems learned from reference codebase, own code ===== */
 document.querySelectorAll('[data-count-display]').forEach(el=>el.textContent=FACES.length+26);

@@ -425,3 +425,12 @@ body{letter-spacing:-.01em}
  .svc{border-radius:24px}
  .face{border-radius:18px}
 }
+
+/* v11 services grid guaranteed */
+.svc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:start}
+.svc{margin:0;opacity:1!important;transform:none}
+.svc:nth-child(1){transform:rotate(-3deg)}.svc:nth-child(2){transform:rotate(2deg);margin-top:28px}
+.svc:nth-child(3){transform:rotate(-2deg)}.svc:nth-child(4){transform:rotate(3deg);margin-top:28px}
+.svc:nth-child(5){transform:rotate(-2deg)}
+.svc li{white-space:normal}
+@media(max-width:900px){.svc-row{grid-template-columns:1fr;gap:36px}.svc{margin-top:0!important}}
