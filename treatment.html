@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treatment — IC Med Spa</title>
+<meta property="og:title" content="IC Med Spa treatment">
+<meta property="og:image" content="assets/clinic.jpg">
+<link rel="stylesheet" href="style.css?v=6">
+<style>
+.case-hero{position:relative;padding:170px 5vw 40px;text-align:center;overflow:hidden}
+.case-blob{position:absolute;width:720px;height:720px;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;left:50%;top:40px;transform:translateX(-50%);opacity:.9}
+.case-hero h1{position:relative;font-size:clamp(56px,8vw,150px);font-weight:800;letter-spacing:-.03em;line-height:.95}
+.case-pill{position:relative;display:inline-block;color:#fff;font-weight:800;font-size:20px;padding:9px 26px;border-radius:999px;transform:rotate(-4deg);margin-bottom:18px}
+.case-badge{position:relative;display:inline-block;background:var(--cream);border:2px solid #000;font-weight:800;padding:10px 20px;border-radius:10px;transform:rotate(3deg);margin-top:22px;font-size:19px}
+.case-media{padding:15px}.case-media .panel{border-radius:24px;overflow:hidden;height:82vh}
+.case-media img{width:100%;height:100%;object-fit:cover}
+.case-copy{max-width:740px;margin:0 auto;padding:90px 22px;font-size:clamp(20px,1.6vw,25px);line-height:1.5;font-weight:500;text-align:center}
+.case-copy .price-big{font-size:clamp(40px,4vw,68px);font-weight:800;letter-spacing:-.02em;margin:26px 0}
+.case-book{display:inline-block;background:#000;color:var(--cream);font-weight:800;font-size:21px;padding:18px 40px;border-radius:999px;margin-top:10px}
+.case-slider{display:flex;gap:26px;overflow-x:auto;padding:20px 5vw 70px;scrollbar-width:none;cursor:grab}
+.case-slider figure{flex:0 0 min(420px,78vw);aspect-ratio:9/13;border-radius:20px;overflow:hidden;transform:rotate(-1.5deg)}
+.case-slider figure:nth-child(even){transform:rotate(1.5deg) translateY(26px)}
+.case-slider img{width:100%;height:100%;object-fit:cover}
+.case-quote{max-width:1180px;margin:0 auto;padding:60px 5vw 110px;font-size:clamp(36px,4vw,74px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.more{background:#000;color:var(--cream);margin:0 15px;border-radius:32px 32px 0 0;padding:110px 5vw 150px}
+.more h2{font-size:clamp(44px,5vw,96px);font-weight:800;letter-spacing:-.025em;text-align:center;margin-bottom:70px}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+@media(max-width:900px){.more-grid{grid-template-columns:1fr}.case-media .panel{height:62vh}}
+</style>
+</head><body>
+<div id="loader"><span>ic med</span></div>
+<div id="cursor">click</div><div id="dim"></div><div id="wipe"></div>
+<header>
+  <div class="nav-left"><a class="nav-work" href="treatments.html" data-cursor="click">treatments</a></div>
+  <a class="logo" href="index.html" data-cursor="to home">ic med</a>
+  <div class="nav-right"><a class="book-btn" data-cursor="book" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener" aria-label="book online">✆</a></div>
+</header>
+<main id="case"></main>
+<footer><div class="foot-panel" style="background:var(--pink);color:#000">
+  <div class="foot-cols">
+    <div><span class="lab">new here?</span><div class="foot-box">start with a free consultation. prices before we start.</div></div>
+    <div><span class="lab">locations</span><p class="big">14 e 60th st, suite 900<br>new york, ny 10022</p>
+      <p class="foot-small">1414 sheepshead bay rd, brooklyn · 3930 richmond ave, staten island</p></div>
+    <div><span class="lab">contact</span><a class="big" href="tel:+19295591398">(929) 559-1398</a>
+      <div class="socials"><a href="https://www.instagram.com/ic_med_spa_/" target="_blank" rel="noopener">instagram</a></div></div>
+  </div>
+  <div class="giant">ic med spa</div>
+  <button class="credits" id="creditsBtn">credits</button>
+  <div class="credits-panel" id="creditsPanel">sample concept for ic med spa<br>real photos + prices from icmedspa.com</div>
+</div></footer>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js?v=6"></script>
+<script>
+const id=new URLSearchParams(location.search).get('t')||'bbl';
+const t=TREATMENTS.find(x=>x.id===id)||TREATMENTS[0];
+document.title=t.name+' — IC Med Spa';
+const others=TREATMENTS.filter(x=>x.id!==t.id).slice(0,3);
+const pool=[t.img,...FACES.slice(0,5)];
+document.getElementById('case').innerHTML=`
+<section class="case-hero"><div class="case-blob" style="background:${t.color}"></div>
+  <span class="case-pill" style="background:${t.color}">${t.name}</span>
+  <h1>${t.title}</h1><br><span class="case-badge">${t.cat} · ${t.price}</span></section>
+<section class="case-media"><div class="panel"><img src="${t.img}" alt="${t.name} at IC Med Spa"></div></section>
+<section class="case-copy">
+  <p>real clients, real results — every photo here is from an actual ic med spa client, shared with permission. your plan starts with a free consultation in manhattan, brooklyn or staten island, and the price is clear before we start.</p>
+  <div class="price-big">${t.price}</div>
+  <p>financing available with cherry + carecredit. results vary from person to person.</p>
+  <a class="case-book" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener">book ${t.name}</a>
+</section>
+<div class="case-slider" id="caseSlider">${pool.map(src=>`<figure><img src="${src}" alt="IC Med Spa result"></figure>`).join('')}</div>
+<p class="case-quote">“she will tell you what you need” <span class="serif">— google review</span></p>
+<section class="more"><h2>more <span class="serif">stuff</span> to click on</h2>
+  <div class="more-grid">${others.map(o=>`
+   <a class="gcard" href="treatment.html?t=${o.id}" data-cursor="click">
+     <img src="${o.img}" alt="${o.name}"><span class="badge">${o.cat}</span>
+     <span class="cap"><span class="pill" style="background:${o.color}">${o.name}</span><h3>${o.title}</h3><div class="pr">${o.price}</div></span>
+   </a>`).join('')}</div></section>`;
+const sl=document.getElementById('caseSlider');let down=false,sx=0,sl0=0;
+sl.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl0=sl.scrollLeft});
+addEventListener('pointermove',e=>{if(down)sl.scrollLeft=sl0-(e.clientX-sx)});
+addEventListener('pointerup',()=>down=false);
+</script>
+</body></html>

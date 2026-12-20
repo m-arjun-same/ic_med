@@ -25,8 +25,11 @@ setTimeout(()=>document.getElementById('loader')?.classList.add('done'),2600);
 const cur=document.getElementById('cursor');
 if(cur&&matchMedia('(pointer:fine)').matches){
   addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.style.opacity=1});
-  document.querySelectorAll('a,button,.card,.gcard').forEach(el=>{
-    el.addEventListener('mouseenter',()=>cur.textContent=el.dataset.cursor||(el.classList.contains('card')?'drag':'click'));
+  document.addEventListener('mouseover',e=>{
+    const hero=e.target.closest('.hero-panel');
+    const el=e.target.closest('a,button,.card,.gcard');
+    if(hero&&!el){cur.textContent='book now';cur.classList.add('star')}
+    else{cur.classList.remove('star');cur.textContent=el?(el.dataset.cursor||(el.classList.contains('card')?'drag':'click')):'click'}
   });
 }
 
@@ -36,16 +39,16 @@ if(deck){
   let order=TREATMENTS.map((_,i)=>i);
   TREATMENTS.forEach((t,i)=>{
     const d=document.createElement('div');d.className='card';d.dataset.cursor='drag';d.dataset.i=i;
-    d.innerHTML=`<img src="${t.img}" alt="${t.name} at IC Med Spa"><span class="badge">${t.cat}</span><span class="price">${t.price}</span><span class="client" style="background:${t.color}">${t.name}</span>`;
+    d.innerHTML=`<img src="${t.img}" alt="${t.name} at IC Med Spa"><svg class="sticker-card" viewBox="0 0 100 100"><path d="M50 2 L60 40 L98 50 L60 60 L50 98 L40 60 L2 50 L40 40Z" fill="${t.color}" stroke="#000" stroke-width="4"/></svg><span class="badge">${t.cat}</span><span class="price">${t.price}</span><span class="client" style="background:${t.color}">${t.name}</span>`;
     deck.appendChild(d);
   });
   const cards=[...deck.children];
   function layout(){
     cards.forEach(c=>{
       const pos=order.indexOf(+c.dataset.i);
-      const rot=[0,-5,4,-7,6,-3,8][pos%7]||0;
+      const rot=[0,-8,7,-14,12,-5,16][pos%7]||0;
       c.style.zIndex=100-pos;
-      c.style.transform=`translateX(${pos===0?0:(pos%2?14:-14)*Math.min(pos,4)}px) rotate(${pos===0?0:rot}deg) scale(${1-Math.min(pos,5)*.015})`;
+      c.style.transform=`translateX(${pos===0?0:(pos%2?34:-34)*Math.min(pos,3)}px) rotate(${pos===0?0:rot}deg) scale(${1-Math.min(pos,5)*.012})`;c.style.transition='transform .55s cubic-bezier(.22,1,.36,1)';
       c.style.pointerEvents=pos===0?'auto':'none';
     });
     const t=TREATMENTS[order[0]];
@@ -65,7 +68,7 @@ if(deck){
     dx=0;layout();
   };
   deck.addEventListener('pointerup',end);deck.addEventListener('pointercancel',end);
-  deck.addEventListener('click',e=>{if(Math.abs(dx)<6&&e.target.closest('.card'))location.href='treatments.html#'+TREATMENTS[order[0]].id});
+  deck.addEventListener('click',e=>{if(Math.abs(dx)<6&&e.target.closest('.card'))location.href='treatment.html?t='+TREATMENTS[order[0]].id});
 }
 
 /* faces auto-swap */
@@ -97,7 +100,7 @@ if(faces){
 const grid=document.getElementById('grid');
 if(grid){
   grid.innerHTML=TREATMENTS.map(t=>`
-   <a class="gcard" id="${t.id}" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener" data-cursor="book">
+   <a class="gcard" id="${t.id}" href="treatment.html?t=${t.id}" data-cursor="click">
      <img src="${t.img}" alt="${t.name} at IC Med Spa"><span class="badge">${t.cat}</span>
      <span class="cap"><span class="pill" style="background:${t.color}">${t.name}</span><h3>${t.title}</h3><div class="pr">${t.price}</div></span>
    </a>`).join('');
@@ -119,10 +122,10 @@ if(window.gsap&&window.ScrollTrigger){
   if(line){
     line.innerHTML=[...line.textContent].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
     gsap.fromTo(line,{xPercent:6},{xPercent:-46,ease:'none',
-      scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'+=140%',scrub:true,pin:true}});
+      scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'+=95%',scrub:true,pin:true}});
     gsap.fromTo('.mani-line .ch',{rotate:()=>gsap.utils.random(-16,16),y:()=>gsap.utils.random(-26,26)},
       {rotate:0,y:0,ease:'none',stagger:.02,
-       scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'+=140%',scrub:true}});
+       scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'+=95%',scrub:true}});
   }
   document.querySelectorAll('.reveal').forEach(el=>{
     gsap.to(el,{opacity:1,y:0,rotate:0,duration:.9,ease:'power3.out',
@@ -145,3 +148,35 @@ const logo=document.querySelector('.logo');
 const creamSecs=[...document.querySelectorAll('.manifesto,.agency,.services,.logos')];
 function logoTheme(){const dark=creamSecs.some(s=>{const r=s.getBoundingClientRect();return r.top<50&&r.bottom>50});logo.style.color=dark?'#000':'#fff'}
 addEventListener('scroll',logoTheme,{passive:true});logoTheme();
+
+/* v2: dim, wipe, hero slideshow, parallax */
+const navLeft=document.querySelector('.nav-left');
+if(navLeft){navLeft.addEventListener('mouseenter',()=>document.body.classList.add('dimmed'));
+navLeft.addEventListener('mouseleave',()=>document.body.classList.remove('dimmed'))}
+document.querySelectorAll('a[href$=".html"],a[href*=".html?"],a[href*=".html#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey)return;e.preventDefault();
+    const w=document.getElementById('wipe');
+    if(window.gsap&&w){gsap.to(w,{x:'115%',rotate:4,duration:.65,ease:'power3.inOut',onComplete:()=>location.href=a.href})}
+    else location.href=a.href;
+  });
+});
+const slides=[...document.querySelectorAll('.hero-slides img')];
+if(slides.length){
+  let si=0,playing=true;
+  const timer=setInterval(()=>{if(!playing)return;slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on')},3600);
+  document.getElementById('heroPause')?.addEventListener('click',e=>{playing=!playing;e.target.textContent=playing?'❚❚':'▶'});
+  document.getElementById('heroFull')?.addEventListener('click',()=>document.querySelector('.hero-panel')?.requestFullscreen?.());
+  if(window.gsap)gsap.from('.hero h1',{y:90,opacity:0,duration:1.1,delay:.9,ease:'power3.out'});
+}
+if(window.gsap&&window.ScrollTrigger){
+  gsap.utils.toArray('.blob,.blob2,.deck-blob,.sticker,.pill-label').forEach((el,i)=>{
+    gsap.to(el,{y:i%2?-70:70,ease:'none',scrollTrigger:{trigger:el.closest('section')||el,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  gsap.utils.toArray('.collage figure').forEach((f,i)=>{
+    gsap.to(f,{y:(i-1.5)*-46,ease:'none',scrollTrigger:{trigger:'.collage',start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  gsap.utils.toArray('.agency h2,.team h2,.services h2,.logos h2').forEach(h=>{
+    gsap.from(h,{y:80,rotate:1.5,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}});
+  });
+}
