@@ -1,0 +1,147 @@
+const TREATMENTS=[
+ {id:'bbl',name:'liquid bbl',cat:'✦ body',price:'$2,800+',img:'assets/bbl500.jpg',color:'#f5693c',title:'curves, no surgery'},
+ {id:'botox',name:'botox',cat:'✦ injectables',price:'$150+',img:'assets/inj2.jpg',color:'#a0325a',title:'full face, natural'},
+ {id:'fillers',name:'face fillers',cat:'✦ injectables',price:'$600+',img:'assets/inj3.jpg',color:'#82a0ff',title:'balance, not volume'},
+ {id:'morpheus',name:'morpheus8',cat:'✦ skin',price:'$350+',img:'assets/lift.jpg',color:'#2d7864',title:'tighten + glow'},
+ {id:'xerf',name:'xerf',cat:'✦ skin',price:'$2,000',img:'assets/inj4.jpg',color:'#4b69f0',title:'lift without surgery'},
+ {id:'hip',name:'hip dips',cat:'✦ body',price:'$2,800',img:'assets/hip.jpg',color:'#f5693c',title:'smooth the curve'},
+ {id:'facial',name:'facials',cat:'✦ skin',price:'$130+',img:'assets/inj5.jpg',color:'#2d7864',title:'glow in 60 minutes'},
+ {id:'headspa',name:'head spa',cat:'✦ wellness',price:'$120',img:'assets/res8.jpg',color:'#82a0ff',title:'detox + relax'},
+ {id:'iv',name:'iv therapy',cat:'✦ wellness',price:'$150+',img:'assets/res9.jpg',color:'#a0325a',title:'glow from within'},
+ {id:'laser',name:'laser hair',cat:'✦ laser',price:'$35+',img:'assets/res10.jpg',color:'#4b69f0',title:'silky, head to toe'},
+ {id:'prp',name:'prp',cat:'✦ regenerative',price:'$400+',img:'assets/res11.jpg',color:'#2d7864',title:'your plasma, working'},
+ {id:'body',name:'body filler',cat:'✦ body',price:'$1,800+',img:'assets/bbl400.jpg',color:'#f5693c',title:'shoulders, biceps, calves'},
+ {id:'peel',name:'peels',cat:'✦ skin',price:'$120+',img:'assets/res14.jpg',color:'#82a0ff',title:'fresh skin, fast'},
+ {id:'contour',name:'contouring',cat:'✦ body',price:'$140+',img:'assets/res15.jpg',color:'#a0325a',title:'icoone + endosphera'},
+ {id:'teeth',name:'teeth whitening',cat:'✦ wellness',price:'$250',img:'assets/res16.jpg',color:'#4b69f0',title:'bright in one visit'}
+];
+const FACES=['assets/inj12.jpg','assets/inj13.jpg','assets/res17.jpg','assets/inj2.jpg','assets/inj3.jpg','assets/inj4.jpg','assets/inj5.jpg','assets/res8.jpg','assets/res9.jpg','assets/res10.jpg','assets/res11.jpg','assets/res14.jpg','assets/res15.jpg','assets/res16.jpg','assets/lift.jpg','assets/inna2.jpg'];
+const BRANDS=['sculptra','radiesse','morpheus8','xerf','ultra lasemd','lumecca ipl','icoone','endosphera','emsella','oxygeneo'];
+
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader')?.classList.add('done'),500));
+setTimeout(()=>document.getElementById('loader')?.classList.add('done'),2600);
+
+/* cursor pill */
+const cur=document.getElementById('cursor');
+if(cur&&matchMedia('(pointer:fine)').matches){
+  addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.style.opacity=1});
+  document.querySelectorAll('a,button,.card,.gcard').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.textContent=el.dataset.cursor||(el.classList.contains('card')?'drag':'click'));
+  });
+}
+
+/* deck */
+const deck=document.getElementById('deck');
+if(deck){
+  let order=TREATMENTS.map((_,i)=>i);
+  TREATMENTS.forEach((t,i)=>{
+    const d=document.createElement('div');d.className='card';d.dataset.cursor='drag';d.dataset.i=i;
+    d.innerHTML=`<img src="${t.img}" alt="${t.name} at IC Med Spa"><span class="badge">${t.cat}</span><span class="price">${t.price}</span><span class="client" style="background:${t.color}">${t.name}</span>`;
+    deck.appendChild(d);
+  });
+  const cards=[...deck.children];
+  function layout(){
+    cards.forEach(c=>{
+      const pos=order.indexOf(+c.dataset.i);
+      const rot=[0,-5,4,-7,6,-3,8][pos%7]||0;
+      c.style.zIndex=100-pos;
+      c.style.transform=`translateX(${pos===0?0:(pos%2?14:-14)*Math.min(pos,4)}px) rotate(${pos===0?0:rot}deg) scale(${1-Math.min(pos,5)*.015})`;
+      c.style.pointerEvents=pos===0?'auto':'none';
+    });
+    const t=TREATMENTS[order[0]];
+    document.getElementById('deckTitle').textContent=t.title;
+  }
+  layout();
+  let sx=0,dx=0,drag=false;
+  deck.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;dx=0;deck.setPointerCapture(e.pointerId)});
+  deck.addEventListener('pointermove',e=>{
+    if(!drag)return;dx=e.clientX-sx;
+    const front=cards[order[0]];
+    front.style.transform=`translateX(${dx}px) rotate(${dx/28}deg)`;
+  });
+  const end=()=>{
+    if(!drag)return;drag=false;
+    if(Math.abs(dx)>90){order.push(order.shift())}
+    dx=0;layout();
+  };
+  deck.addEventListener('pointerup',end);deck.addEventListener('pointercancel',end);
+  deck.addEventListener('click',e=>{if(Math.abs(dx)<6&&e.target.closest('.card'))location.href='treatments.html#'+TREATMENTS[order[0]].id});
+}
+
+/* faces auto-swap */
+const faces=document.getElementById('faces');
+if(faces){
+  let set=0;
+  for(let i=0;i<8;i++){
+    const f=document.createElement('div');f.className='face';
+    f.innerHTML=`<img src="${FACES[i]}" alt="IC Med Spa client result">`;
+    faces.appendChild(f);
+  }
+  setInterval(()=>{
+    set=(set+8)%FACES.length;
+    faces.querySelectorAll('.face img').forEach((img,i)=>{
+      img.style.opacity=0;
+      setTimeout(()=>{img.src=FACES[(set+i)%FACES.length];img.style.opacity=1},350);
+    });
+  },4600);
+}
+
+/* logo marquee */
+[['mq1',0],['mq2',5]].forEach(([id,off])=>{
+  const el=document.getElementById(id);if(!el)return;
+  const items=[...BRANDS.slice(off),...BRANDS.slice(0,off)];
+  el.innerHTML=[...items,...items].map(b=>`<div class="tile">${b}</div>`).join('');
+});
+
+/* treatments grid */
+const grid=document.getElementById('grid');
+if(grid){
+  grid.innerHTML=TREATMENTS.map(t=>`
+   <a class="gcard" id="${t.id}" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener" data-cursor="book">
+     <img src="${t.img}" alt="${t.name} at IC Med Spa"><span class="badge">${t.cat}</span>
+     <span class="cap"><span class="pill" style="background:${t.color}">${t.name}</span><h3>${t.title}</h3><div class="pr">${t.price}</div></span>
+   </a>`).join('');
+}
+
+/* credits */
+document.getElementById('creditsBtn')?.addEventListener('click',()=>document.getElementById('creditsPanel').classList.toggle('open'));
+
+/* motion: lenis + gsap */
+if(window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){
+    const lenis=new Lenis({lerp:.09});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  const line=document.getElementById('maniLine');
+  if(line){
+    line.innerHTML=[...line.textContent].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
+    gsap.fromTo(line,{xPercent:6},{xPercent:-46,ease:'none',
+      scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'+=140%',scrub:true,pin:true}});
+    gsap.fromTo('.mani-line .ch',{rotate:()=>gsap.utils.random(-16,16),y:()=>gsap.utils.random(-26,26)},
+      {rotate:0,y:0,ease:'none',stagger:.02,
+       scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'+=140%',scrub:true}});
+  }
+  document.querySelectorAll('.reveal').forEach(el=>{
+    gsap.to(el,{opacity:1,y:0,rotate:0,duration:.9,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+  gsap.utils.toArray('.collage figure').forEach((f,i)=>{
+    gsap.from(f,{y:90,rotate:i%2?9:-9,opacity:0,duration:1,ease:'power3.out',
+      scrollTrigger:{trigger:'.collage',start:'top 80%'}});
+  });
+  gsap.utils.toArray('.svc').forEach((s,i)=>{
+    gsap.from(s,{y:120,opacity:0,duration:.9,delay:i*.09,ease:'power3.out',
+      scrollTrigger:{trigger:'.svc-row',start:'top 85%'}});
+  });
+}else{
+  document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none'});
+}
+
+/* logo contrast over cream sections */
+const logo=document.querySelector('.logo');
+const creamSecs=[...document.querySelectorAll('.manifesto,.agency,.services,.logos')];
+function logoTheme(){const dark=creamSecs.some(s=>{const r=s.getBoundingClientRect();return r.top<50&&r.bottom>50});logo.style.color=dark?'#000':'#fff'}
+addEventListener('scroll',logoTheme,{passive:true});logoTheme();
