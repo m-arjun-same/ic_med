@@ -122,10 +122,10 @@ if(window.gsap&&window.ScrollTrigger){
   if(line){
     line.innerHTML=[...line.textContent].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
     gsap.fromTo(line,{xPercent:6},{xPercent:-46,ease:'none',
-      scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'+=95%',scrub:true,pin:true}});
+      scrollTrigger:{trigger:'.manifesto',start:'top 35%',end:'+=95%',scrub:true,pin:true}});
     gsap.fromTo('.mani-line .ch',{rotate:()=>gsap.utils.random(-16,16),y:()=>gsap.utils.random(-26,26)},
       {rotate:0,y:0,ease:'none',stagger:.02,
-       scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'+=95%',scrub:true}});
+       scrollTrigger:{trigger:'.manifesto',start:'top 35%',end:'+=95%',scrub:true}});
   }
   document.querySelectorAll('.reveal').forEach(el=>{
     gsap.to(el,{opacity:1,y:0,rotate:0,duration:.9,ease:'power3.out',
@@ -147,7 +147,7 @@ if(window.gsap&&window.ScrollTrigger){
 const logo=document.querySelector('.logo');
 const creamSecs=[...document.querySelectorAll('.manifesto,.agency,.services,.logos')];
 function logoTheme(){const dark=creamSecs.some(s=>{const r=s.getBoundingClientRect();return r.top<50&&r.bottom>50});logo.style.color=dark?'#000':'#fff'}
-addEventListener('scroll',logoTheme,{passive:true});logoTheme();
+addEventListener('scroll',logoTheme,{passive:true});setInterval(logoTheme,250);logoTheme();
 
 /* v2: dim, wipe, hero slideshow, parallax */
 const navLeft=document.querySelector('.nav-left');
@@ -178,5 +178,19 @@ if(window.gsap&&window.ScrollTrigger){
   });
   gsap.utils.toArray('.agency h2,.team h2,.services h2,.logos h2').forEach(h=>{
     gsap.from(h,{y:80,rotate:1.5,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}});
+  });
+}
+
+/* v3: services spread on scroll (recording) */
+if(window.gsap&&window.ScrollTrigger){
+  const svcs=gsap.utils.toArray('.svc');
+  if(svcs.length&&innerWidth>900){
+    svcs.forEach((s,i)=>{
+      gsap.fromTo(s,{x:(2-i)*150,rotate:(i-2)*3},{x:0,rotate:[-4,3,-2,4,-3][i],ease:'none',
+        scrollTrigger:{trigger:'.services',start:'top 75%',end:'top 15%',scrub:true}});
+    });
+  }
+  gsap.utils.toArray('.txt-sticker').forEach((el,i)=>{
+    gsap.to(el,{rotate:i%2?8:-8,y:-26,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
   });
 }

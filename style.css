@@ -273,3 +273,17 @@ footer{padding-top:0}
  .svc-row{flex-direction:column}.svc{width:min(400px,92vw)}
  .deck-sec,.team{margin:0 8px}
 }
+
+/* v3 from buddy recording */
+.txt-sticker{position:absolute;z-index:6;font-weight:900;font-size:26px;padding:16px 24px;border-radius:46% 54% 52% 48%/58% 46% 54% 42%;border:3px solid #000;line-height:1}
+.deck-sec{margin:0;border-radius:0}
+.team{margin:0}
+.deck-blob{border-radius:38% 62% 30% 70%/55% 35% 65% 45%;clip-path:polygon(50% 0,72% 22%,100% 18%,86% 48%,100% 82%,68% 78%,50% 100%,30% 76%,0 84%,14% 50%,0 16%,30% 24%)}
+.agency .blob,.team .blob,.team .blob2{clip-path:polygon(50% 0,63% 18%,86% 8%,84% 34%,100% 50%,84% 66%,88% 92%,64% 82%,50% 100%,36% 82%,12% 92%,16% 66%,0 50%,16% 34%,14% 8%,37% 18%)}
+.logos>div:first-child{position:relative}
+.logos>div:first-child::before{content:"";position:absolute;width:460px;height:460px;left:-140px;top:-90px;background:var(--peri);z-index:-1;clip-path:polygon(50% 0,63% 18%,86% 8%,84% 34%,100% 50%,84% 66%,88% 92%,64% 82%,50% 100%,36% 82%,12% 92%,16% 66%,0 50%,16% 34%,14% 8%,37% 18%)}
+.svc{transition:none}
+.hero h1{text-align:center}
+.st-smiley{left:33%;bottom:36vh}
+@media(max-width:900px){.txt-sticker{font-size:18px;padding:11px 16px}}
+.team,.manifesto,.agency,.services,.logos{overflow:hidden}
