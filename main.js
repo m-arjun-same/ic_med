@@ -250,3 +250,19 @@ if(window.gsap&&window.ScrollTrigger){
     });
   },{passive:true});
 }
+
+/* v8 mobile animations */
+if(window.gsap&&window.ScrollTrigger&&innerWidth<=900){
+  gsap.utils.toArray('.svc').forEach((s,i)=>{
+    gsap.from(s,{y:90,rotation:i%2?5:-5,opacity:0,duration:.85,ease:'elastic.out(1,0.7)',
+      scrollTrigger:{trigger:s,start:'top 92%',toggleActions:'play none none reset'}});
+  });
+  gsap.utils.toArray('.face').forEach((f,i)=>{
+    gsap.from(f,{y:60,rotation:i%2?4:-4,opacity:0,duration:.8,ease:'power3.out',
+      scrollTrigger:{trigger:f,start:'top 94%',toggleActions:'play none none reset'}});
+  });
+  gsap.utils.toArray('.gcard').forEach((c,i)=>{
+    gsap.from(c,{y:70,rotation:i%2?3:-3,opacity:0,duration:.8,ease:'power3.out',
+      scrollTrigger:{trigger:c,start:'top 94%',toggleActions:'play none none reset'}});
+  });
+}
