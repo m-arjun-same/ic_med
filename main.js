@@ -15,7 +15,7 @@ const TREATMENTS=[
  {id:'contour',name:'contouring',cat:'✦ body',price:'$140+',img:'assets/res15.jpg',color:'#a0325a',title:'icoone + endosphera'},
  {id:'teeth',name:'teeth whitening',cat:'✦ wellness',price:'$250',img:'assets/res16.jpg',color:'#4b69f0',title:'bright in one visit'}
 ];
-const FACES=['assets/inj12.jpg','assets/inj13.jpg','assets/res17.jpg','assets/inj2.jpg','assets/inj3.jpg','assets/inj4.jpg','assets/inj5.jpg','assets/res8.jpg','assets/res9.jpg','assets/res10.jpg','assets/res11.jpg','assets/res14.jpg','assets/res15.jpg','assets/res16.jpg','assets/lift.jpg','assets/inna2.jpg'];
+const FACES=['assets/team18.jpg','assets/team19.jpg','assets/team26.jpg','assets/team27.jpg','assets/team28.jpg','assets/team29.jpg','assets/team30.jpg','assets/inj12.jpg','assets/inj13.jpg','assets/res17.jpg','assets/inj2.jpg','assets/inj3.jpg','assets/inj4.jpg','assets/inj5.jpg','assets/res8.jpg','assets/res9.jpg','assets/res10.jpg','assets/res11.jpg','assets/res14.jpg','assets/res15.jpg','assets/res16.jpg','assets/lift.jpg','assets/inna2.jpg'];
 const BRANDS=['sculptra','radiesse','morpheus8','xerf','ultra lasemd','lumecca ipl','icoone','endosphera','emsella','oxygeneo'];
 
 window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader')?.classList.add('done'),500));
@@ -75,13 +75,13 @@ if(deck){
 const faces=document.getElementById('faces');
 if(faces){
   let set=0;
-  for(let i=0;i<8;i++){
+  for(let i=0;i<14;i++){
     const f=document.createElement('div');f.className='face';
     f.innerHTML=`<img src="${FACES[i]}" alt="IC Med Spa client result">`;
     faces.appendChild(f);
   }
   setInterval(()=>{
-    set=(set+8)%FACES.length;
+    set=(set+14)%FACES.length;
     faces.querySelectorAll('.face img').forEach((img,i)=>{
       img.style.opacity=0;
       setTimeout(()=>{img.src=FACES[(set+i)%FACES.length];img.style.opacity=1},350);
@@ -118,15 +118,7 @@ if(window.gsap&&window.ScrollTrigger){
     gsap.ticker.add(t=>lenis.raf(t*1000));
     gsap.ticker.lagSmoothing(0);
   }
-  const line=document.getElementById('maniLine');
-  if(line){
-    line.innerHTML=[...line.textContent].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
-    gsap.fromTo(line,{xPercent:6},{xPercent:-46,ease:'none',
-      scrollTrigger:{trigger:'.manifesto',start:'top 35%',end:'+=95%',scrub:true,pin:true}});
-    gsap.fromTo('.mani-line .ch',{rotate:()=>gsap.utils.random(-16,16),y:()=>gsap.utils.random(-26,26)},
-      {rotate:0,y:0,ease:'none',stagger:.02,
-       scrollTrigger:{trigger:'.manifesto',start:'top 35%',end:'+=95%',scrub:true}});
-  }
+  const line=document.getElementById('maniLine'); if(line){line.innerHTML=[...line.textContent].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('')}
   document.querySelectorAll('.reveal').forEach(el=>{
     gsap.to(el,{opacity:1,y:0,rotate:0,duration:.9,ease:'power3.out',
       scrollTrigger:{trigger:el,start:'top 88%'}});
@@ -145,8 +137,8 @@ if(window.gsap&&window.ScrollTrigger){
 
 /* logo contrast over cream sections */
 const logo=document.querySelector('.logo');
-const creamSecs=[...document.querySelectorAll('.manifesto,.agency,.services,.logos')];
-function logoTheme(){const dark=creamSecs.some(s=>{const r=s.getBoundingClientRect();return r.top<50&&r.bottom>50});logo.style.color=dark?'#000':'#fff'}
+const creamSecs=[...document.querySelectorAll('.deck-sec,.team,.tapes,.grid,.more')];
+function logoTheme(){const dark=creamSecs.some(s=>{const r=s.getBoundingClientRect();return r.top<50&&r.bottom>50});logo.style.color=dark?'#fff':'#000';document.body.classList.toggle('on-dark',dark)}
 addEventListener('scroll',logoTheme,{passive:true});setInterval(logoTheme,250);logoTheme();
 
 /* v2: dim, wipe, hero slideshow, parallax */
@@ -193,4 +185,68 @@ if(window.gsap&&window.ScrollTrigger){
   gsap.utils.toArray('.txt-sticker').forEach((el,i)=>{
     gsap.to(el,{rotate:i%2?8:-8,y:-26,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
   });
+}
+
+/* ===== v6 systems learned from reference codebase, own code ===== */
+document.querySelectorAll('[data-count-display]').forEach(el=>el.textContent=FACES.length+26);
+/* loader scribble draw */
+(()=>{const p=document.getElementById('scribblePath');if(!p)return;
+ const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+ p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1400,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});})();
+/* page leave title */
+(()=>{const t=document.title;document.addEventListener('visibilitychange',()=>document.title=document.hidden?'come back gorgeous ✦':t)})();
+/* cursor lerp */
+if(cur&&matchMedia('(pointer:fine)').matches){
+  let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  (function tick(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(tick)})();
+}
+if(window.gsap&&window.ScrollTrigger){
+  /* manifesto MWG11-style: 300svh sticky, xPercent 50 -> -100, letters elastic settle */
+  const line=document.getElementById('maniLine');
+  if(line){
+    const tween=gsap.fromTo(line,{xPercent:38},{xPercent:-72,ease:'none',
+      scrollTrigger:{trigger:'.manifesto',start:'top top',end:'bottom bottom',scrub:.5}});
+    line.querySelectorAll('.ch').forEach(ch=>{
+      gsap.from(ch,{yPercent:gsap.utils.random(-250,250),rotation:gsap.utils.random(-30,30),ease:'elastic.out(1.2,1)',
+        scrollTrigger:{trigger:ch,containerAnimation:tween,start:'left 95%',end:'left 35%',scrub:.5}});
+    });
+    gsap.utils.toArray('.manifesto .txt-sticker').forEach(st=>{
+      gsap.from(st,{scale:0,yPercent:gsap.utils.random(-200,200),rotation:gsap.utils.random(-30,30),ease:'elastic.out(1.2,1)',
+        scrollTrigger:{trigger:'.manifesto',start:'top 60%',end:'top -40%',scrub:.5}});
+    });
+  }
+  /* sticker + draw scroll animations */
+  gsap.utils.toArray('.txt-sticker,.pill-label,.svc-sticker,.foot-sticker').forEach(el=>{
+    gsap.from(el,{scale:0,rotation:gsap.utils.random(-24,24),ease:'elastic.out(1,0.6)',duration:.9,
+      scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none reset'}});
+  });
+  gsap.utils.toArray('.ellipse path,.team h2 svg path').forEach(p=>{
+    const L=p.getTotalLength?p.getTotalLength():300;
+    gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:.9,ease:'power2.out',
+      scrollTrigger:{trigger:p,start:'top 90%',toggleActions:'play none none reset'}});
+  });
+  /* momentum hover: pointer velocity torque on collage + service cards */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.collage figure,.svc,.face').forEach(el=>{
+      let lastX=0,lastY=0;
+      el.addEventListener('mousemove',e=>{
+        const vx=e.clientX-lastX,vy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
+        const r=el.getBoundingClientRect();
+        const torque=((e.clientX-(r.left+r.width/2))*vy-(e.clientY-(r.top+r.height/2))*vx)/900;
+        gsap.to(el,{x:'+='+gsap.utils.clamp(-26,26,vx*.6),y:'+='+gsap.utils.clamp(-20,20,vy*.5),
+          rotation:'+='+gsap.utils.clamp(-7,7,torque),duration:.7,ease:'power3.out',overwrite:'auto',
+          onComplete:()=>gsap.to(el,{x:0,y:0,duration:.9,ease:'elastic.out(1,0.5)'})});
+      });
+    });
+  }
+  /* marquee velocity + direction invert */
+  let lastScroll=scrollY;
+  addEventListener('scroll',()=>{
+    const d=scrollY-lastScroll;lastScroll=scrollY;
+    document.querySelectorAll('.marq-col,.tape').forEach(el=>{
+      el.style.animationDirection=d<0?'reverse':'normal';
+      el.style.animationDuration=(Math.abs(d)>28?'9s':'');
+    });
+  },{passive:true});
 }

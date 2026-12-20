@@ -287,3 +287,66 @@ footer{padding-top:0}
 .st-smiley{left:33%;bottom:36vh}
 @media(max-width:900px){.txt-sticker{font-size:18px;padding:11px 16px}}
 .team,.manifesto,.agency,.services,.logos{overflow:hidden}
+
+/* v4 manifesto mobile fix */
+.manifesto{padding-bottom:30px}
+.agency{padding-top:24px}
+@media(max-width:900px){
+ .mani-line{font-size:56px;padding-left:6vw}
+ .mani-pin{padding-top:26px}
+ .mani-p{margin-top:44px;font-size:19px}
+ .agency h2{font-size:44px}
+}
+
+/* v5 side-by-side fixes */
+.nav-work{font-size:25px;padding:8px 14px}
+.nav-work::before{inset:-4px -10px}
+.nav-txt{color:#fff;mix-blend-mode:difference;position:relative;z-index:2}
+.logo{font-size:72px}
+.blob,.blob2,.deck-blob{clip-path:none;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;
+ -webkit-mask-image:radial-gradient(circle at 50% 18%,#000 26%,transparent 27%),radial-gradient(circle at 82% 34%,#000 26%,transparent 27%),radial-gradient(circle at 82% 68%,#000 26%,transparent 27%),radial-gradient(circle at 50% 84%,#000 26%,transparent 27%),radial-gradient(circle at 18% 68%,#000 26%,transparent 27%),radial-gradient(circle at 18% 34%,#000 26%,transparent 27%),radial-gradient(circle at 50% 50%,#000 34%,transparent 35%);
+ -webkit-mask-composite:source-over;mask-composite:add}
+.logos>div:first-child::before{clip-path:none;border-radius:46% 54% 58% 42%/52% 44% 56% 48%}
+.mani-p{max-width:560px;font-size:20px}
+.manifesto .txt-sticker{background:transparent!important;border:0;font-size:52px;padding:6px;filter:drop-shadow(0 0 10px var(--lime))}
+.collage figure{width:300px;height:410px}
+.pill-label{font-size:13px;padding:6px 13px}
+.team .txt-sticker{font-family:Caveat,cursive;font-size:34px;border:0;border-radius:44% 56% 52% 48%/60% 44% 56% 40%}
+.face img{object-position:center 22%}
+.deck-blob{opacity:1}
+@media(max-width:900px){.collage figure{width:52%}.logo{font-size:50px}.nav-work{font-size:19px}}
+
+/* v6 codebase systems */
+@font-face{font-family:Epilogue;src:url(fonts/Epilogue-normal-400.ttf);font-weight:400}
+@font-face{font-family:Epilogue;src:url(fonts/Epilogue-normal-500.ttf);font-weight:500}
+@font-face{font-family:Epilogue;src:url(fonts/Epilogue-normal-600.ttf);font-weight:600}
+@font-face{font-family:Epilogue;src:url(fonts/Epilogue-normal-700.ttf);font-weight:700}
+@font-face{font-family:Epilogue;src:url(fonts/Epilogue-normal-800.ttf);font-weight:800}
+@font-face{font-family:Epilogue;src:url(fonts/Epilogue-normal-900.ttf);font-weight:900}
+@font-face{font-family:Lora;src:url(fonts/Lora-italic-400.ttf);font-style:italic}
+body{font-family:Epilogue,Archivo,sans-serif}
+.serif{font-family:Lora,serif}
+.manifesto{height:300svh;overflow:clip;padding:0}
+.mani-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.mani-line{margin-left:25vw}
+.team{padding-bottom:12em}
+.faces{height:240vh;max-height:none}
+.face{width:min(360px,40vw)}
+#loader{background:var(--blue);flex-direction:column;gap:10px}
+#loader svg{width:min(720px,86vw)}
+#loader path{fill:none;stroke:var(--orange);stroke-width:26;stroke-linecap:round}
+@media(max-width:900px){.faces{height:190vh}.face{width:44vw}}
+.face:nth-child(9){left:8%;top:1180px;transform:rotate(-2deg)}
+.face:nth-child(10){left:42%;top:1320px;transform:rotate(2deg)}
+.face:nth-child(11){right:4%;left:auto;top:1120px;transform:rotate(-1deg)}
+.face:nth-child(12){left:20%;top:1680px;transform:rotate(3deg)}
+.face:nth-child(13){left:56%;top:1820px;transform:rotate(-3deg)}
+.face:nth-child(14){right:10%;left:auto;top:1620px;transform:rotate(1deg)}
+.face:nth-child(7){display:block;left:30%;top:940px}
+.face:nth-child(8){display:block;right:16%;left:auto;top:860px}
+@media(max-width:900px){.face:nth-child(7),.face:nth-child(8),.face:nth-child(9),.face:nth-child(10),.face:nth-child(11),.face:nth-child(12),.face:nth-child(13),.face:nth-child(14){display:block}
+.face:nth-child(9){left:2%;top:900px}.face:nth-child(10){left:52%;top:1020px}.face:nth-child(11){left:6%;right:auto;top:1380px}
+.face:nth-child(12){left:54%;top:1500px}.face:nth-child(13){left:10%;top:1820px}.face:nth-child(14){display:none}}
+.nav-txt{color:#000;mix-blend-mode:normal}
+body.on-dark .nav-txt{color:#fff}
+body.on-dark .logo{color:#fff!important}
