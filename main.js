@@ -39,7 +39,7 @@ if(deck){
   let order=TREATMENTS.map((_,i)=>i);
   TREATMENTS.forEach((t,i)=>{
     const d=document.createElement('div');d.className='card';d.dataset.cursor='drag';d.dataset.i=i;
-    d.innerHTML=`<img src="${t.img}" alt="${t.name} at IC Med Spa"><svg class="sticker-card" viewBox="0 0 100 100"><path d="M50 2 L60 40 L98 50 L60 60 L50 98 L40 60 L2 50 L40 40Z" fill="${t.color}" stroke="#000" stroke-width="4"/></svg><span class="badge">${t.cat}</span><span class="price">${t.price}</span><span class="client" style="background:${t.color}">${t.name}</span>`;
+    d.innerHTML=`<img src="${t.img}" alt="${t.name} at IC Med Spa"><span class="badge">${t.cat}</span><span class="price">${t.price}</span><span class="client" style="background:${t.color}">${t.name}</span>`;
     deck.appendChild(d);
   });
   const cards=[...deck.children];
