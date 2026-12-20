@@ -1,19 +1,19 @@
 const TREATMENTS=[
- {id:'bbl',name:'liquid bbl',cat:'✦ body',price:'$2,800+',img:'assets/bbl500.jpg',color:'#f5693c',title:'curves, no surgery'},
- {id:'botox',name:'botox',cat:'✦ injectables',price:'$150+',img:'assets/inj2.jpg',color:'#a0325a',title:'full face, natural'},
- {id:'fillers',name:'face fillers',cat:'✦ injectables',price:'$600+',img:'assets/inj3.jpg',color:'#82a0ff',title:'balance, not volume'},
- {id:'morpheus',name:'morpheus8',cat:'✦ skin',price:'$350+',img:'assets/lift.jpg',color:'#2d7864',title:'tighten + glow'},
- {id:'xerf',name:'xerf',cat:'✦ skin',price:'$2,000',img:'assets/inj4.jpg',color:'#4b69f0',title:'lift without surgery'},
- {id:'hip',name:'hip dips',cat:'✦ body',price:'$2,800',img:'assets/hip.jpg',color:'#f5693c',title:'smooth the curve'},
- {id:'facial',name:'facials',cat:'✦ skin',price:'$130+',img:'assets/inj5.jpg',color:'#2d7864',title:'glow in 60 minutes'},
- {id:'headspa',name:'head spa',cat:'✦ wellness',price:'$120',img:'assets/res8.jpg',color:'#82a0ff',title:'detox + relax'},
- {id:'iv',name:'iv therapy',cat:'✦ wellness',price:'$150+',img:'assets/res9.jpg',color:'#a0325a',title:'glow from within'},
- {id:'laser',name:'laser hair',cat:'✦ laser',price:'$35+',img:'assets/res10.jpg',color:'#4b69f0',title:'silky, head to toe'},
- {id:'prp',name:'prp',cat:'✦ regenerative',price:'$400+',img:'assets/res11.jpg',color:'#2d7864',title:'your plasma, working'},
- {id:'body',name:'body filler',cat:'✦ body',price:'$1,800+',img:'assets/bbl400.jpg',color:'#f5693c',title:'shoulders, biceps, calves'},
- {id:'peel',name:'peels',cat:'✦ skin',price:'$120+',img:'assets/res14.jpg',color:'#82a0ff',title:'fresh skin, fast'},
- {id:'contour',name:'contouring',cat:'✦ body',price:'$140+',img:'assets/res15.jpg',color:'#a0325a',title:'icoone + endosphera'},
- {id:'teeth',name:'teeth whitening',cat:'✦ wellness',price:'$250',img:'assets/res16.jpg',color:'#4b69f0',title:'bright in one visit'}
+ {id:'bbl',desc:'liquid bbl uses hyaluronic acid filler to add curve and volume to the buttocks without surgery, implants or long downtime. most clients return to normal activities the same day.',name:'liquid bbl',cat:'✦ body',price:'$2,800+',img:'assets/bbl500.jpg',color:'#f5693c',title:'curves, no surgery'},
+ {id:'botox',desc:'botox relaxes the muscles that cause forehead lines, frown lines and crow’s feet, so skin looks smoother and fresher — never frozen. results appear in a few days and last about 3 to 4 months.',name:'botox',cat:'✦ injectables',price:'$150+',img:'assets/inj2.jpg',color:'#a0325a',title:'full face, natural'},
+ {id:'fillers',desc:'dermal fillers restore lost volume in cheeks, lips, chin and jawline, and soften deep folds. the goal is balance: you, looking rested — not a different face.',name:'face fillers',cat:'✦ injectables',price:'$600+',img:'assets/inj3.jpg',color:'#82a0ff',title:'balance, not volume'},
+ {id:'morpheus',desc:'morpheus8 combines microneedling with radiofrequency to tighten skin, smooth texture and reduce acne scars on the face and body, with minimal downtime.',name:'morpheus8',cat:'✦ skin',price:'$350+',img:'assets/lift.jpg',color:'#2d7864',title:'tighten + glow'},
+ {id:'xerf',desc:'xerf is a non-surgical skin tightening treatment that uses radiofrequency energy to firm the face and neck and improve skin quality over a series of sessions.',name:'xerf',cat:'✦ skin',price:'$2,000',img:'assets/inj4.jpg',color:'#4b69f0',title:'lift without surgery'},
+ {id:'hip',desc:'hip dip filler smooths the inward curve at the side of the hips, creating a rounder, more balanced silhouette without surgery.',name:'hip dips',cat:'✦ body',price:'$2,800',img:'assets/hip.jpg',color:'#f5693c',title:'smooth the curve'},
+ {id:'facial',desc:'our medical facials deep-clean, exfoliate and hydrate your skin in about 60 minutes. choose anti-age lifting, deep clean, fire & ice or oxygeneo for an instant glow.',name:'facials',cat:'✦ skin',price:'$130+',img:'assets/inj5.jpg',color:'#2d7864',title:'glow in 60 minutes'},
+ {id:'headspa',desc:'head spa is a relaxing scalp treatment that deep-cleans, massages and nourishes the scalp and hair — perfect for stress, dryness and dull hair.',name:'head spa',cat:'✦ wellness',price:'$120',img:'assets/res8.jpg',color:'#82a0ff',title:'detox + relax'},
+ {id:'iv',desc:'iv therapy delivers fluids, vitamins and antioxidants directly into your bloodstream for hydration, energy and glow. choose from beauty, immunity and nad+ drips.',name:'iv therapy',cat:'✦ wellness',price:'$150+',img:'assets/res9.jpg',color:'#a0325a',title:'glow from within'},
+ {id:'laser',desc:'laser hair removal reduces unwanted hair on the face and body over a series of quick sessions, so you can skip shaving and waxing.',name:'laser hair',cat:'✦ laser',price:'$35+',img:'assets/res10.jpg',color:'#4b69f0',title:'silky, head to toe'},
+ {id:'prp',desc:'prp uses your own platelet-rich plasma to support skin rejuvenation and hair growth. because it comes from your own blood, it is a natural option many clients prefer.',name:'prp',cat:'✦ regenerative',price:'$400+',img:'assets/res11.jpg',color:'#2d7864',title:'your plasma, working'},
+ {id:'body',desc:'body filler adds shape and definition to shoulders, biceps, calves and other areas using hyaluronic acid — no implants, no surgery.',name:'body filler',cat:'✦ body',price:'$1,800+',img:'assets/bbl400.jpg',color:'#f5693c',title:'shoulders, biceps, calves'},
+ {id:'peel',desc:'chemical peels gently resurface the skin to improve tone, texture, dark spots and fine lines, revealing fresher skin underneath.',name:'peels',cat:'✦ skin',price:'$120+',img:'assets/res14.jpg',color:'#82a0ff',title:'fresh skin, fast'},
+ {id:'contour',desc:'icoone and endosphera body contouring treatments help smooth cellulite, support lymphatic drainage and improve skin firmness without downtime.',name:'contouring',cat:'✦ body',price:'$140+',img:'assets/res15.jpg',color:'#a0325a',title:'icoone + endosphera'},
+ {id:'teeth',desc:'professional teeth whitening brightens your smile in a single visit, safely and evenly — a simple finishing touch before events and photos.',name:'teeth whitening',cat:'✦ wellness',price:'$250',img:'assets/res16.jpg',color:'#4b69f0',title:'bright in one visit'}
 ];
 const FACES=['assets/team18.jpg','assets/team19.jpg','assets/team26.jpg','assets/team27.jpg','assets/team28.jpg','assets/team29.jpg','assets/team30.jpg','assets/inj12.jpg','assets/inj13.jpg','assets/res17.jpg','assets/inj2.jpg','assets/inj3.jpg','assets/inj4.jpg','assets/inj5.jpg','assets/res8.jpg','assets/res9.jpg','assets/res10.jpg','assets/res11.jpg','assets/res14.jpg','assets/res15.jpg','assets/res16.jpg','assets/lift.jpg','assets/inna2.jpg'];
 const BRANDS=['sculptra','radiesse','morpheus8','xerf','ultra lasemd','lumecca ipl','icoone','endosphera','emsella','oxygeneo'];

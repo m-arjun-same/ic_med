@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://m-arjun-same.github.io/ic_med/sitemap.xml

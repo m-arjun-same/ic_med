@@ -4,7 +4,7 @@
 <title>Treatment — IC Med Spa</title>
 <meta property="og:title" content="IC Med Spa treatment">
 <meta property="og:image" content="assets/clinic.jpg">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <style>
 .case-hero{position:relative;padding:170px 5vw 40px;text-align:center;overflow:hidden}
 .case-blob{position:absolute;width:720px;height:720px;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;left:50%;top:40px;transform:translateX(-50%);opacity:.9}
@@ -50,7 +50,7 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="main.js?v=12"></script>
+<script src="main.js?v=13"></script>
 <script>
 const id=new URLSearchParams(location.search).get('t')||'bbl';
 const t=TREATMENTS.find(x=>x.id===id)||TREATMENTS[0];
@@ -63,7 +63,7 @@ document.getElementById('case').innerHTML=`
   <h1>${t.title}</h1><br><span class="case-badge">${t.cat} · ${t.price}</span></section>
 <section class="case-media"><div class="panel"><img src="${t.img}" alt="${t.name} at IC Med Spa"></div></section>
 <section class="case-copy">
-  <p>real clients, real results — every photo here is from an actual ic med spa client, shared with permission. your plan starts with a free consultation in manhattan, brooklyn or staten island, and the price is clear before we start.</p>
+  <p>${t.desc}</p><p style="margin-top:22px">every photo on this page is a real ic med spa client, shared with permission. your plan starts with a free consultation in manhattan, brooklyn or staten island, and the price is confirmed before we start.</p>
   <div class="price-big">${t.price}</div>
   <p>financing available with cherry + carecredit. results vary from person to person.</p>
   <a class="case-book" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener">book ${t.name}</a>
